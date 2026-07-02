@@ -87,7 +87,7 @@ VWM_HWIN MsgExec_CreateModule(VWM_CALLBACK callback, uint32_t userdata)
 	VWM_MESSAGE *pmsg;
 	
 	if (thiswnd == NULL)
-        return (VWM_HWIN)0;
+		return NULL;
 	memset(thiswnd, 0, sizeof(VWindow));
 	
 	thiswnd->userdata = userdata;
@@ -110,7 +110,7 @@ VWM_HWIN MsgExec_CreateModule(VWM_CALLBACK callback, uint32_t userdata)
 	pmsg = MsgExec_AllocMessage();
 	if (pmsg == NULL) {
 		MsgExec_FreeModule((VWM_HWIN)thiswnd);
-        return (VWM_HWIN)0;
+		return NULL;
 	}
 	pmsg->MsgId = VWM_INIT_DIALOG;
 	pmsg->hWin = (VWM_HWIN)thiswnd;
@@ -286,7 +286,7 @@ VWM_HTIMER VWM_CreateTimer(VWM_HWIN hWin, int UserId, uint32_t Period, int Mode)
 	VTimerItem *thistimer = (VTimerItem *)dm_alloc(sizeof(VTimerItem));
 
 	if (thistimer == NULL)
-        return (VWM_HWIN)0;
+		return NULL;
 	memset(thistimer, 0, sizeof(VTimerItem));
 	
 	thistimer->userData = UserId;
